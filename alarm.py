@@ -14,7 +14,7 @@ root.geometry("400x200")
 
 # Use Threading
 def Threading():
-	t1=Thread(target=alarm)
+	t1 = Thread(target=alarm)
 	t1.start()
 
 def alarm():
@@ -23,22 +23,22 @@ def alarm():
 		# Set Alarm
 		set_alarm_time = f"{hour.get()}:{minute.get()}:{second.get()}"
 
-		# Wait for one seconds
+		# Wait for one second
 		time.sleep(1)
 
 		# Get current time
 		current_time = datetime.datetime.now().strftime("%H:%M:%S")
-		print(current_time,set_alarm_time)
+		print(current_time, set_alarm_time)
 
 		# Check whether set alarm is equal to current time or not
 		if current_time == set_alarm_time:
 			print("Time to Wake up")
-			# Playing sound
-			winsound.PlaySound("sound.wav",winsound.SND_ASYNC)
+			# Test without sound.wav using a built-in beep
+			winsound.Beep(1000, 1000)
 
 # Add Labels, Frame, Button, Optionmenus
-Label(root,text="Alarm Clock",font=("Helvetica 20 bold"),fg="red").pack(pady=10)
-Label(root,text="Set Time",font=("Helvetica 15 bold")).pack()
+Label(root, text="Alarm Clock", font=("Helvetica 20 bold"), fg="red").pack(pady=10)
+Label(root, text="Set Time", font=("Helvetica 15 bold")).pack()
 
 frame = Frame(root)
 frame.pack()
@@ -81,7 +81,7 @@ second.set(seconds[0])
 secs = OptionMenu(frame, second, *seconds)
 secs.pack(side=LEFT)
 
-Button(root,text="Set Alarm",font=("Helvetica 15"),command=Threading).pack(pady=20)
+Button(root, text="Set Alarm", font=("Helvetica 15"), command=Threading).pack(pady=20)
 
 # Execute Tkinter
 root.mainloop()
