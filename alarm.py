@@ -35,7 +35,7 @@ def alarm():
 			print("Time to Wake up")
 			# Test without sound.wav using a built-in beep
 			winsound.Beep(1000, 1000)
-
+			os._exit(0)
 # Add Labels, Frame, Button, Optionmenus
 Label(root, text="Alarm Clock", font=("Helvetica 20 bold"), fg="red").pack(pady=10)
 Label(root, text="Set Time", font=("Helvetica 15 bold")).pack()
